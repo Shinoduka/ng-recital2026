@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "pamphlet-464001"
+  },
+  "targets": {
+    "pamphlet-464001": {
+      "hosting": {
+        "recital2026": [
+          "ng-recital2026"
+        ]
+      }
+    }
+  }
+}
