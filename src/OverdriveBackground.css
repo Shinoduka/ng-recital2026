@@ -1,0 +1,297 @@
+/* Loaded after App.css. Existing card and detail styles remain intact. */
+.stage.overdrive-stage {
+  isolation: isolate;
+  background: #092c3d;
+}
+.overdrive-stage .overdrive-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: #092c3d url("/assets/background-no-lines.webp") center / 100% 100% no-repeat;
+}
+.overdrive-stage .overdrive-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 17, 30, 0.08);
+  transition: background 0.6s ease;
+}
+.overdrive-stage--cards .overdrive-background::after {
+  background: rgba(5, 17, 30, 0.38);
+}
+.overdrive-stage .motion-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  transform: none;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.overdrive-stage .motion-svg .horizon {
+  visibility: hidden;
+}
+.overdrive-stage .foreground-cross-a {
+  filter: drop-shadow(0 0 5px #66ffdb) drop-shadow(0 0 12px #00b5b5);
+}
+.overdrive-stage .foreground-cross-b {
+  filter: drop-shadow(0 0 5px #ffdb9c) drop-shadow(0 0 12px #ff8050);
+}
+/* Keep controls above the full-screen SVG. */
+.overdrive-stage .site-header,
+.overdrive-stage .road-title,
+.overdrive-stage .start-controls,
+.overdrive-stage .card-scene,
+.overdrive-stage .journey-controls {
+  /* Retain positioning and z-index from the existing App.css. */
+  isolation: isolate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .overdrive-stage .overdrive-background::after { transition: none; }
+}
+
+/* OVERDRIVE opening typography */
+.overdrive-stage .road-title {
+  top: 11.5%;
+  padding: 0 2%;
+}
+.overdrive-stage .road-title .eyebrow {
+  display: block;
+  color: #fff;
+  font-size: clamp(10px, 3.05vw, 25px);
+  font-weight: 800;
+  letter-spacing: .035em;
+  white-space: nowrap;
+  text-shadow: 0 0 12px #ffffff66;
+}
+.overdrive-stage .road-title h1 {
+  font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 1000;
+  font-size: clamp(32px, 12.9vw, 154px);
+  line-height: .92;
+  letter-spacing: -.075em;
+  margin: 8px 0 0;
+  transform: scaleX(1.06);
+  text-shadow: 0 0 16px #ffffff70, 0 0 35px #ffffff25;
+}
+.overdrive-stage .road-title p {
+  margin: 14px 0 0;
+  font-size: clamp(10px, 2.5vw, 18px);
+  color: #fff;
+}
+.overdrive-stage .road-title--small {
+  transform: translateY(-3vh) scale(.65);
+}
+.overdrive-stage .start-controls button {
+  border-radius: 4px;
+  background: #092c3d66;
+  border-color: #ffffffb3;
+  box-shadow: 0 0 14px #ffffff22, inset 0 0 9px #ffffff15;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+.overdrive-stage .start-controls button:hover { background: #ffffff26; }
+
+
+/* Photo-first number cards */
+.overdrive-stage .number-card {
+  justify-content: flex-end;
+  width: min(82vw, 460px);
+  height: clamp(180px, 30svh, 280px);
+  padding: 18px 20px;
+}
+.overdrive-stage .number-card .card-photo {
+  inset: 0;
+  width: 100%;
+  background-size: cover;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.overdrive-stage .number-card .card-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #000c 0%, #0007 20%, #0002 42%, transparent 62%);
+}
+.overdrive-stage .number-card .card-main {
+  max-width: 100%;
+  gap: 5px;
+  text-shadow: 0 2px 10px #000b;
+}
+.overdrive-stage .number-card .card-genre {
+  color: #fff;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: .18em;
+}
+.overdrive-stage .number-card .card-main strong {
+  font-size: clamp(22px, 5vw, 36px);
+  line-height: 1.05;
+  letter-spacing: -.035em;
+}
+@media (max-width: 600px) {
+  .overdrive-stage .number-card {
+    width: min(86vw, 420px);
+    height: clamp(180px, 28svh, 245px);
+    padding: 15px 17px;
+  }
+}
+
+
+/* Instant detail view; no full-screen morph or reverse timeline. */
+.overdrive-stage .collaboration-detail {
+  clip-path: none;
+  opacity: 1;
+  pointer-events: auto;
+  will-change: auto;
+}
+.overdrive-stage .collaboration-detail .detail-panel { overflow-y: auto; }
+.overdrive-stage .card-scene--hidden { transition: none; }
+.overdrive-stage .collaboration-detail .detail-body { padding-top: 28px; }
+.collaboration { padding: 8px 0 22px; }
+.collaboration-label {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: .22em;
+  color: #b9c5d5;
+}
+.collaboration-names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  margin-top: 16px;
+  font-size: clamp(22px, 6vw, 40px);
+  line-height: 1.35;
+  font-weight: 800;
+}
+.collaboration-unit { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; }
+.collaboration-name { min-width: 0; overflow-wrap: anywhere; }
+.collaboration-cross { width: .85em; height: .85em; flex: 0 0 .85em; overflow: visible; pointer-events: none; }
+.collaboration-line { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; transform-origin: 16px 16px; }
+.collaboration-glow-a { stroke: #55e9d2; stroke-width: 6; opacity: .55; filter: blur(2px); }
+.collaboration-glow-b { stroke: #ffaf7b; stroke-width: 6; opacity: .55; filter: blur(2px); }
+/* GSAP morphs the SVG endpoints; CSS only moves the names. */
+.collaboration-line-a, .collaboration-line-b { animation: none; }
+.collaboration-name-left { animation: collaboration-name-left 1s ease-out both; }
+.collaboration-name-right { animation: collaboration-name-right 1s ease-out both; }
+@keyframes collaboration-name-left { from { transform: translateX(-5px); } to { transform: none; } }
+@keyframes collaboration-name-right { from { transform: translateX(5px); } to { transform: none; } }
+.voluntary-creation { display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .15em; padding: 8px 0 18px; }
+@media (prefers-reduced-motion: reduce) {
+  .collaboration-line, .collaboration-name { animation: none !important; }
+}
+
+/* Reserve room for the temporary enlarged road/X and keep it decorative. */
+.collaboration { position: relative; isolation: isolate; padding-top: 18px; padding-bottom: 28px; }
+.collaboration-cross { position: relative; z-index: 1; pointer-events: none; }
+
+
+/* Text-only member roster. Preserve the original member order. */
+.overdrive-stage .member-name-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 22px;
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+}
+.overdrive-stage .member-name-list li {
+  min-width: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid #ffffff18;
+  color: #f0f4f7;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .overdrive-stage .member-name-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+  .overdrive-stage .member-name-list li { font-size: 14px; }
+}
+
+/* Detail hero: preserve the photo, fade its lower edge into the title area. */
+.overdrive-stage .collaboration-detail .detail-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #0c1320;
+}
+.overdrive-stage .collaboration-detail .detail-hero::before,
+.overdrive-stage .collaboration-detail .detail-hero::after {
+  content: none;
+}
+.overdrive-stage .collaboration-detail .detail-cover {
+  position: relative;
+  inset: auto;
+  display: block;
+  width: 100%;
+  max-width: 1000px;
+  height: auto;
+  max-height: min(52svh, 560px);
+  margin: 0 auto;
+  object-fit: contain;
+  object-position: center top;
+  opacity: 1;
+  filter: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, rgba(0,0,0,.8) 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, rgba(0,0,0,.8) 82%, transparent 100%);
+}
+.overdrive-stage .collaboration-detail .detail-hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(86%, 1000px);
+  margin: 0 auto;
+  padding: 88px 0 12px;
+}
+/* Only overlap the faded edge when a cover is present. */
+.overdrive-stage .collaboration-detail .detail-cover + .detail-hero-content {
+  margin-top: -20px;
+  padding-top: 0;
+}
+.overdrive-stage .collaboration-detail .detail-kicker {
+  display: block;
+  margin-bottom: 10px;
+  color: #d4dce8;
+  font-size: 10px;
+  letter-spacing: .18em;
+  text-shadow: 0 2px 8px #000;
+}
+.overdrive-stage .collaboration-detail .detail-hero h2 {
+  margin: 0 0 12px;
+  max-width: 100%;
+  font-size: clamp(36px, 8vw, 88px);
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 12px #0006;
+}
+.overdrive-stage .collaboration-detail .detail-hero p {
+  margin: 0;
+  color: #d4dce8;
+  font-size: clamp(12px, 2vw, 16px);
+  letter-spacing: .18em;
+}
+@media (max-width: 600px) {
+  .overdrive-stage .collaboration-detail .detail-cover {
+    max-height: 48svh;
+  }
+  .overdrive-stage .collaboration-detail .detail-cover + .detail-hero-content {
+    margin-top: -14px;
+  }
+  .overdrive-stage .collaboration-detail .detail-hero-content {
+    width: 86%;
+    padding-bottom: 8px;
+  }
+}

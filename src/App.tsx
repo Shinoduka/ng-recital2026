@@ -3,15 +3,15 @@ import gsap from "gsap";
 import { performances, type Performance } from "./performances";
 import { texts } from "./texts";
 import "./App.css";
+import "./OverdriveBackground.css";
 
 const INITIAL = {
-  left: { x1: 153, y1: 55, x2: 70, y2: 180 },
-  right: { x1: 167, y1: 55, x2: 250, y2: 180 },
+  left: { x1: 158, y1: 170, x2: 30, y2: 569 },
+  right: { x1: 162, y1: 170, x2: 290, y2: 569 },
 };
 
 export default function App() {
   const stageRef = useRef<HTMLElement>(null);
-  const timelineRef = useRef<gsap.core.Timeline | null>(null);
 
   const pointer = useRef<{
     id: number;
@@ -30,17 +30,12 @@ export default function App() {
   const [position, setPosition] = useState(0);
   const [dragging, setDragging] = useState(false);
 
-  const busyRef = useRef(false);
   const activeRef = useRef(0);
 
   const [active, setActive] = useState(0);
   const [selected, setSelected] = useState<Performance | null>(null);
-  const [transitioning, setTransitioning] = useState(false);
   const [showCards, setShowCards] = useState(false);
-  const [expanded, setExpanded] = useState(false);
 
-  const tappedCardRect = useRef<DOMRect | null>(null);
-  const identityIconRef = useRef<HTMLSpanElement>(null);
 
   const [reduceMotion, setReduceMotion] = useState(false);
 
@@ -62,8 +57,16 @@ export default function App() {
     if (!stage) return;
 
     const ctx = gsap.context(() => {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       gsap.set(".road-left", { attr: INITIAL.left });
       gsap.set(".road-right", { attr: INITIAL.right });
+      if (!reduced) {
+        const intro = gsap.timeline();
+        intro.fromTo(".road-left, .road-right", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0);
+        intro.fromTo(".road-reveal", { attr: { y: 569, height: 0 } }, { attr: { y: 145, height: 424 }, duration: 1.15, ease: "power3.inOut" }, 0);
+        intro.fromTo(".road-title", { opacity: 0 }, { opacity: 1, duration: 0.65, ease: "power2.out", clearProps: "opacity" }, 0.8);
+        intro.fromTo(".start-controls", { opacity: 0, visibility: "hidden" }, { opacity: 1, visibility: "visible", duration: 0.45, clearProps: "opacity,visibility" }, 1.25);
+      }
 
       gsap.set(".horizon", {
         opacity: 0.45,
@@ -79,374 +82,23 @@ export default function App() {
     return () => ctx.revert();
   }, []);
 
-  // 詳細ページがDOMに現れてから
-  // 道 → X / // → LP をひとつのタイムラインで再生
-  useLayoutEffect(() => {
-    if (!selected || !stageRef.current) return;
-
-    const stage = stageRef.current;
-
-    const ctx = gsap.context(() => {
-      const official = selected.type === "official";
-
-      const tl = gsap.timeline({
-        paused: true,
-      });
-
-      timelineRef.current = tl;
-
-      // タップしたカード位置からLPを展開
-      const rect = tappedCardRect.current;
-
-      const top = rect
-        ? Math.max(0, rect.top)
-        : window.innerHeight * 0.4;
-
-      const right = rect
-        ? Math.max(0, window.innerWidth - rect.right)
-        : window.innerWidth * 0.2;
-
-      const bottom = rect
-        ? Math.max(0, window.innerHeight - rect.bottom)
-        : window.innerHeight * 0.4;
-
-      const left = rect
-        ? Math.max(0, rect.left)
-        : window.innerWidth * 0.2;
-
-      const startClip =
-        `inset(${top}px ${right}px ${bottom}px ${left}px round 12px)`;
-
-      gsap.set(".detail-overlay", {
-        clipPath: startClip,
-        opacity: 1,
-        pointerEvents: "auto",
-      });
-
-      gsap.set(".detail-hero-content", {
-        opacity: 0,
-        y: 35,
-      });
-
-      gsap.set(".detail-body", {
-        opacity: 0,
-        y: 30,
-      });
-
-      gsap.set(".cross-glow", {
-        opacity: 0,
-        scale: 0,
-      });
-
-      // 左上の identity icon の位置を取得
-      const stageBounds = stage.getBoundingClientRect();
-      const iconBounds =
-        identityIconRef.current?.getBoundingClientRect();
-
-      const width = stageBounds.width;
-      const height = stageBounds.height;
-
-      const cx = iconBounds
-        ? iconBounds.left -
-          stageBounds.left +
-          iconBounds.width / 2
-        : width * 0.08;
-
-      const cy = iconBounds
-        ? iconBounds.top -
-          stageBounds.top +
-          iconBounds.height / 2
-        : 85;
-
-      const half = iconBounds
-        ? iconBounds.width * 0.27
-        : 9;
-
-      const large = Math.min(
-        width * 0.31,
-        height * 0.27,
-        210,
-      );
-
-      const bigA = official
-        ? {
-            x1: width / 2 - large,
-            y1: height / 2 - large,
-            x2: width / 2 + large,
-            y2: height / 2 + large,
-          }
-        : {
-            x1: width / 2 - large * 0.55,
-            y1: height / 2 + large,
-            x2: width / 2 - large * 0.15,
-            y2: height / 2 - large,
-          };
-
-      const bigB = official
-        ? {
-            x1: width / 2 + large,
-            y1: height / 2 - large,
-            x2: width / 2 - large,
-            y2: height / 2 + large,
-          }
-        : {
-            x1: width / 2 + large * 0.15,
-            y1: height / 2 + large,
-            x2: width / 2 + large * 0.55,
-            y2: height / 2 - large,
-          };
-
-      const smallA = official
-        ? {
-            x1: cx - half,
-            y1: cy - half,
-            x2: cx + half,
-            y2: cy + half,
-          }
-        : {
-            x1: cx - half * 0.45,
-            y1: cy - half,
-            x2: cx - half * 1.25,
-            y2: cy + half,
-          };
-
-      const smallB = official
-        ? {
-            x1: cx + half,
-            y1: cy - half,
-            x2: cx - half,
-            y2: cy + half,
-          }
-        : {
-            x1: cx + half * 1.25,
-            y1: cy - half,
-            x2: cx + half * 0.45,
-            y2: cy + half,
-          };
-
-      // 現在表示されている道の座標を取得
-      const roadSvg =
-        stage.querySelector<SVGSVGElement>(".motion-svg");
-
-      const roadLines = [
-        stage.querySelector<SVGLineElement>(".road-left"),
-        stage.querySelector<SVGLineElement>(".road-right"),
-      ];
-
-      const roadToStage = (
-        line: SVGLineElement | null,
-      ) => {
-        const matrix = roadSvg?.getScreenCTM();
-
-        if (!line || !matrix || !roadSvg) {
-          return null;
-        }
-
-        const point = roadSvg.createSVGPoint();
-
-        point.x = Number(line.getAttribute("x1"));
-        point.y = Number(line.getAttribute("y1"));
-
-        const a = point.matrixTransform(matrix);
-
-        point.x = Number(line.getAttribute("x2"));
-        point.y = Number(line.getAttribute("y2"));
-
-        const b = point.matrixTransform(matrix);
-
-        return {
-          x1: a.x - stageBounds.left,
-          y1: a.y - stageBounds.top,
-          x2: b.x - stageBounds.left,
-          y2: b.y - stageBounds.top,
-        };
-      };
-
-      const startA =
-        roadToStage(roadLines[0]) ?? bigA;
-
-      const startB =
-        roadToStage(roadLines[1]) ?? bigB;
-
-      gsap.set(".foreground-cross", {
-        opacity: 0,
-      });
-
-      gsap.set(".foreground-cross-a", {
-        attr: startA,
-      });
-
-      gsap.set(".foreground-cross-b", {
-        attr: startB,
-      });
-
-      gsap.set(".number-identity", {
-        opacity: 0,
-      });
-
-      // ハの字 → X または // → 左上アイコン
-      tl.set(
-        ".foreground-cross",
-        { opacity: 1 },
-        "cross",
-      )
-        .set(
-          [".road-left", ".road-right"],
-          { opacity: 0 },
-          "cross",
-        )
-        .to(
-          ".foreground-cross-a",
-          {
-            attr: bigA,
-            duration: 0.7,
-            ease: "power3.inOut",
-          },
-          "cross",
-        )
-        .to(
-          ".foreground-cross-b",
-          {
-            attr: bigB,
-            duration: 0.7,
-            ease: "power3.inOut",
-          },
-          "cross",
-        )
-        .to(
-          ".horizon",
-          {
-            opacity: 0,
-            duration: 0.42,
-          },
-          "cross",
-        );
-
-      if (official) {
-        tl.to(
-          ".cross-glow",
-          {
-            opacity: 0.8,
-            scale: 1,
-            duration: 0.12,
-          },
-          "cross+=.57",
-        ).to(
-          ".cross-glow",
-          {
-            opacity: 0,
-            scale: 2.4,
-            duration: 0.36,
-          },
-          "cross+=.69",
-        );
-      }
-
-      tl.to(
-        ".foreground-cross-a",
-        {
-          attr: smallA,
-          duration: 0.48,
-          ease: "power3.inOut",
-        },
-        "cross+=.70",
-      )
-        .to(
-          ".foreground-cross-b",
-          {
-            attr: smallB,
-            duration: 0.48,
-            ease: "power3.inOut",
-          },
-          "cross+=.70",
-        )
-        .to(
-          ".number-identity",
-          {
-            opacity: 1,
-            duration: 0.12,
-          },
-          "cross+=1.12",
-        )
-        .to(
-          ".foreground-cross",
-          {
-            opacity: 0,
-            duration: 0.12,
-          },
-          "cross+=1.12",
-        );
-
-      tl.to(
-        ".detail-overlay",
-        {
-          clipPath:
-            "inset(0px 0px 0px 0px round 0px)",
-          duration: 1,
-          ease: "power3.inOut",
-        },
-        "cross+=0.12",
-      )
-        .to(
-          ".detail-hero-content",
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.65,
-            ease: "power3.out",
-          },
-          "-=0.35",
-        )
-        .to(
-          ".detail-body",
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            ease: "power2.out",
-          },
-          "-=0.4",
-        );
-
-      tl.eventCallback("onComplete", () => {
-        setExpanded(true);
-        setTransitioning(false);
-        busyRef.current = false;
-      });
-
-      tl.eventCallback(
-        "onReverseComplete",
-        () => {
-          setSelected(null);
-          setExpanded(false);
-          setTransitioning(false);
-          busyRef.current = false;
-        },
-      );
-
-      if (reduceMotion) {
-        tl.progress(1);
-
-        setExpanded(true);
-        setTransitioning(false);
-        busyRef.current = false;
-      } else {
-        tl.play();
-      }
-    }, stage);
-
-    return () => {
-      timelineRef.current = null;
-      ctx.revert();
-    };
-  }, [selected, reduceMotion]);
-
   useEffect(() => {
     if (!selected) return;
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         closeDetail();
+        return;
+      }
+      if (event.key === "Tab") {
+        const nodes = stageRef.current?.querySelectorAll<HTMLElement>(".collaboration-detail button:not([disabled]), .collaboration-detail a[href], .collaboration-detail [tabindex='0']");
+        if (!nodes?.length) return;
+        const first = nodes[0], last = nodes[nodes.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !stageRef.current?.querySelector(".collaboration-detail")?.contains(document.activeElement))) {
+          event.preventDefault(); last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !stageRef.current?.querySelector(".collaboration-detail")?.contains(document.activeElement))) {
+          event.preventDefault(); first.focus();
+        }
       }
     };
 
@@ -456,6 +108,47 @@ export default function App() {
       document.removeEventListener("keydown", onKey);
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected]);
+
+  // OP (M01) is a collaboration between its choreographer and the instructors.
+  const collaborationNames = selected
+    ? [
+        ...selected.instructors.map((member) => member.name),
+        ...(selected.id === "M01" && selected.type === "official" &&
+        selected.instructors.length === 1 ? ["講師陣"] : []),
+      ]
+    : [];
+
+  useLayoutEffect(() => {
+    if (!selected || selected.type !== "official" || !stageRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = gsap.context(() => {
+      const crosses = stageRef.current?.querySelectorAll<SVGSVGElement>(".collaboration-cross");
+      crosses?.forEach((cross) => {
+        const a = cross.querySelectorAll<SVGLineElement>(".collaboration-line-a line");
+        const b = cross.querySelectorAll<SVGLineElement>(".collaboration-line-b line");
+        // Keep the road's endpoint orientation continuous through the crossing.
+        const roadA = { x1: 15, y1: -30, x2: -29, y2: 61 };
+        const roadB = { x1: 17, y1: -30, x2: 61, y2: 61 };
+        const bigA = { x1: -6, y1: -6, x2: 38, y2: 38 };
+        const bigB = { x1: 38, y1: -6, x2: -6, y2: 38 };
+        const endA = { x1: 6, y1: 6, x2: 26, y2: 26 };
+        const endB = { x1: 26, y1: 6, x2: 6, y2: 26 };
+        gsap.set(a, { attr: roadA });
+        gsap.set(b, { attr: roadB });
+        const tl = gsap.timeline();
+        tl.to(a, { attr: bigA, duration: .6, ease: "power2.inOut" }, 0)
+          .to(b, { attr: bigB, duration: .6, ease: "power2.inOut" }, 0)
+          .to(a, { attr: endA, duration: .4, ease: "power2.out" }, .6)
+          .to(b, { attr: endB, duration: .4, ease: "power2.out" }, .6)
+          .fromTo(cross.querySelectorAll(".collaboration-glow-a, .collaboration-glow-b"),
+            { opacity: .55 }, { opacity: .9, duration: .15 }, .45)
+          .to(cross.querySelectorAll(".collaboration-glow-a, .collaboration-glow-b"),
+            { opacity: .55, duration: .4 }, .6);
+      });
+    }, stageRef);
+    return () => ctx.revert();
   }, [selected]);
 
   const clamp = (value: number) =>
@@ -525,7 +218,6 @@ export default function App() {
 
   const goTo = (index: number) => {
     if (
-      busyRef.current ||
       selected ||
       !showCards
     ) {
@@ -546,54 +238,28 @@ export default function App() {
     [],
   );
 
-  const openDetail = (
-    performance: Performance,
-    card?: HTMLElement,
-  ) => {
-    if (
-      busyRef.current ||
-      Date.now() < blockTapUntil.current ||
-      selected
-    ) {
-      return;
-    }
+  const returnFocusRef = useRef<HTMLElement | null>(null);
 
+  const openDetail = (performance: Performance, card?: HTMLElement) => {
+    if (Date.now() < blockTapUntil.current || selected) return;
     motionRef.current?.kill();
-
-    if (wheelTimer.current) {
-      clearTimeout(wheelTimer.current);
-    }
-
-    tappedCardRect.current =
-      card?.getBoundingClientRect() ?? null;
-
-    busyRef.current = true;
-
-    setTransitioning(true);
-    setExpanded(false);
+    if (wheelTimer.current) clearTimeout(wheelTimer.current);
+    returnFocusRef.current = card ?? null;
     setSelected(performance);
   };
 
   const closeDetail = () => {
-    if (busyRef.current || !selected) {
-      return;
-    }
-
-    busyRef.current = true;
-
-    setExpanded(false);
-    setTransitioning(true);
-
-    const tl = timelineRef.current;
-
-    if (tl && !reduceMotion) {
-      tl.reverse();
-    } else {
-      setSelected(null);
-      setTransitioning(false);
-      busyRef.current = false;
-    }
+    setSelected(null);
   };
+
+  useLayoutEffect(() => {
+    if (selected) {
+      stageRef.current?.querySelector<HTMLButtonElement>(".close-button")?.focus({ preventScroll: true });
+    } else if (returnFocusRef.current) {
+      returnFocusRef.current.focus({ preventScroll: true });
+      returnFocusRef.current = null;
+    }
+  }, [selected]);
 
   const onPointerDown = (
     event: React.PointerEvent<HTMLDivElement>,
@@ -601,7 +267,6 @@ export default function App() {
     if (
       selected ||
       !showCards ||
-      busyRef.current ||
       event.button !== 0
     ) {
       return;
@@ -749,8 +414,7 @@ export default function App() {
   ) => {
     if (
       selected ||
-      !showCards ||
-      busyRef.current
+      !showCards
     ) {
       return;
     }
@@ -791,8 +455,7 @@ export default function App() {
     event: React.KeyboardEvent<HTMLDivElement>,
   ) => {
     if (
-      selected ||
-      busyRef.current
+      selected
     ) {
       return;
     }
@@ -821,11 +484,11 @@ export default function App() {
 
   return (
     <main
-      className="stage"
+      className={`stage overdrive-stage${showCards ? " overdrive-stage--cards" : ""}`}
       ref={stageRef}
     >
       <div
-        className="background-grid"
+        className="overdrive-background"
         aria-hidden="true"
       />
 
@@ -845,9 +508,7 @@ export default function App() {
             : ""
         }`}
       >
-        <span className="eyebrow">
-          
-        </span>
+        <span className="eyebrow">NEXT GROOOVE SHOWCASE 2027</span>
 
         <h1>{texts.title}</h1>
 
@@ -856,32 +517,39 @@ export default function App() {
 
       <svg
         className="motion-svg"
-        viewBox="0 0 320 180"
-        preserveAspectRatio="xMidYMid meet"
+        viewBox="0 0 320 569"
+        preserveAspectRatio="none"
         role="img"
         aria-label="水平線へ続く2本の道"
       >
         <defs>
-          <linearGradient
-            id="road-gradient"
-            x1="0"
-            y1="0"
-            x2="0"
-            y2="1"
-          >
-            <stop
-              offset="0%"
-              stopColor="#fff"
-              stopOpacity=".3"
-            />
-
-            <stop
-              offset="100%"
-              stopColor="#fff"
-              stopOpacity="1"
-            />
+          <clipPath id="road-intro-clip" clipPathUnits="userSpaceOnUse">
+            <rect className="road-reveal" x="0" y="145" width="320" height="424" />
+          </clipPath>
+          <filter id="road-wide-blur" filterUnits="userSpaceOnUse" x="-160" y="0" width="640" height="720" colorInterpolationFilters="sRGB">
+            <feGaussianBlur stdDeviation="15" />
+          </filter>
+          <filter id="road-near-blur" filterUnits="userSpaceOnUse" x="-80" y="0" width="480" height="680" colorInterpolationFilters="sRGB">
+            <feGaussianBlur stdDeviation="3.5" />
+          </filter>
+          <filter id="road-core-blur" filterUnits="userSpaceOnUse" x="-40" y="0" width="400" height="640">
+            <feGaussianBlur stdDeviation="0.65" />
+          </filter>
+          <linearGradient id="road-left-color" gradientUnits="userSpaceOnUse" x1="0" y1="170" x2="0" y2="569">
+            <stop offset="0" stopColor="#8ce9cd" stopOpacity="0" />
+            <stop offset=".35" stopColor="#21d2b6" stopOpacity=".65" />
+            <stop offset="1" stopColor="#00b5b5" />
           </linearGradient>
-
+          <linearGradient id="road-right-color" gradientUnits="userSpaceOnUse" x1="0" y1="170" x2="0" y2="569">
+            <stop offset="0" stopColor="#ffe4b8" stopOpacity="0" />
+            <stop offset=".5" stopColor="#ff9c48" stopOpacity=".95" />
+            <stop offset="1" stopColor="#e02b69" />
+          </linearGradient>
+          <linearGradient id="road-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="170" x2="0" y2="569">
+            <stop offset="0" stopColor="#fff" stopOpacity=".12" />
+            <stop offset=".38" stopColor="#fff" stopOpacity=".8" />
+            <stop offset="1" stopColor="#fff" />
+          </linearGradient>
           <radialGradient id="glow-gradient">
             <stop
               offset="0%"
@@ -900,33 +568,35 @@ export default function App() {
         <line
           className="horizon"
           x1="0"
-          y1="55"
+          y1="153"
           x2="320"
-          y2="55"
+          y2="153"
           stroke="#fff"
           strokeWidth=".5"
         />
 
-        <line
-          className="road-left"
-          {...INITIAL.left}
-          stroke="url(#road-gradient)"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-
-        <line
-          className="road-right"
-          {...INITIAL.right}
-          stroke="url(#road-gradient)"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
+        <g clipPath="url(#road-intro-clip)">
+          {/* 遠方を細く、手前を太くした光の面。座標取得用の線と同じ端点を使う。 */}
+          {(["left", "right"] as const).map((side) => {
+            const { x1, y1, x2, y2 } = INITIAL[side];
+            const wedge = (near: number, far: number) =>
+              `${x1 - far},${y1} ${x1 + far},${y1} ${x2 + near},${y2} ${x2 - near},${y2}`;
+            return (
+              <g key={side} className={`road-light-${side}`}>
+                <polygon points={wedge(31, 0.5)} fill={`url(#road-${side}-color)`} filter="url(#road-wide-blur)" />
+                <polygon points={wedge(7, 0.25)} fill="url(#road-gradient)" opacity=".65" filter="url(#road-near-blur)" />
+                <polygon points={wedge(2.4, 0.12)} fill="url(#road-gradient)" filter="url(#road-core-blur)" />
+              </g>
+            );
+          })}
+          <line className="road-left" {...INITIAL.left} stroke="transparent" />
+          <line className="road-right" {...INITIAL.right} stroke="transparent" />
+        </g>
 
         <circle
           className="cross-glow"
           cx="160"
-          cy="90"
+          cy="284.5"
           r="25"
           fill="url(#glow-gradient)"
         />
@@ -952,7 +622,7 @@ export default function App() {
         <>
           <div
             className={`card-scene ${
-              expanded
+              selected
                 ? "card-scene--hidden"
                 : ""
             } ${
@@ -1138,52 +808,9 @@ export default function App() {
                     }}
                   >
                     <span className="card-photo" aria-hidden="true" style={p.cover ? { backgroundImage: `url(${p.cover})`, backgroundPosition: p.coverPosition ?? "center" } : undefined} />
-                     {/* <span className="card-shine" /> */}
-
-                    <span className="card-meta">
-                      <span>
-                        {p.id}
-                      </span>
-
-                      <span>
-                        {p.type ===
-                        "official"
-                          ? "OFFICIAL"
-                          : "VOLUNTARY"}
-                      </span>
-                    </span>
-
                     <span className="card-main">
-                      <span className="card-genre">
-                        {p.genre}
-                      </span>
-
-                      <strong>
-                        {p.title}
-                      </strong>
-
-                      <span className="card-caption">
-                        {p
-                          .instructors
-                          .length
-                          ? p.instructors
-                              .map(
-                                (
-                                  member,
-                                ) =>
-                                  member.name,
-                              )
-                              .join(
-                                " × ",
-                              )
-                          : "DANCER'S CREATION"}
-                      </span>
-                    </span>
-
-                    <span className="card-bottom">
-                      {isActive
-                        ? "TAP TO EXPLORE ↗"
-                        : ""}
+                      <span className="card-genre">{p.genre}</span>
+                      <strong>{p.title}</strong>
                     </span>
                   </button>
                 );
@@ -1224,35 +851,8 @@ export default function App() {
       )}
 
       {selected && (
-        <svg
-          className="foreground-cross"
-          width="100%"
-          height="100%"
-          aria-hidden="true"
-        >
-          <line
-            className="foreground-cross-a"
-            stroke="white"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-
-          <line
-            className="foreground-cross-b"
-            stroke="white"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-        </svg>
-      )}
-
-      {selected && (
         <div
-          className={`detail-overlay ${
-            expanded
-              ? "detail-overlay--open"
-              : ""
-          }`}
+          className="detail-overlay detail-overlay--open collaboration-detail"
           role="dialog"
           aria-modal="true"
           aria-label={`${selected.title} の詳細`}
@@ -1268,50 +868,11 @@ export default function App() {
           />
 
           <section className="detail-panel">
-            <div
-              className="number-identity"
-              aria-label={
-                selected.type ===
-                "official"
-                  ? "公式ナンバー"
-                  : "有志ナンバー"
-              }
-            >
-              <span
-                ref={
-                  identityIconRef
-                }
-                className="identity-icon"
-                aria-hidden="true"
-              >
-                {selected.type ===
-                "official" ? (
-                  <svg viewBox="0 0 32 32">
-                    <path d="M5 5 27 27 M27 5 5 27" />
-                  </svg>
-                ) : (
-                  <svg viewBox="0 0 32 32">
-                    <path d="M13 5 4 27 M28 5 19 27" />
-                  </svg>
-                )}
-              </span>
-
-              <span className="identity-label">
-                {selected.type ===
-                "official"
-                  ? "OFFICIAL"
-                  : "VOLUNTARY"}
-              </span>
-            </div>
-
             <button
               type="button"
               className="close-button"
               onClick={
                 closeDetail
-              }
-              disabled={
-                transitioning
               }
               aria-label="詳細を閉じる"
             >
@@ -1359,6 +920,34 @@ export default function App() {
             </div>
 
             <div className="detail-body">
+              {collaborationNames.length > 0 && (
+                <section className="collaboration" aria-label="コレオグラファー">
+                  <div className="collaboration-label">CHOREOGRAPHERS</div>
+                  <div className="collaboration-names" aria-label={collaborationNames.join(selected.type === "official" ? " × " : "・")}>
+                    {collaborationNames.map((name, i) => (
+                      <span className="collaboration-unit" key={`${i}-${name}`}>
+                        {i > 0 && (selected.type === "official" ? (
+                          <svg className="collaboration-cross" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                            <g className="collaboration-line collaboration-line-a">
+                              <line className="collaboration-glow-a" x1="6" y1="6" x2="26" y2="26" />
+                              <line x1="6" y1="6" x2="26" y2="26" />
+                            </g>
+                            <g className="collaboration-line collaboration-line-b">
+                              <line className="collaboration-glow-b" x1="26" y1="6" x2="6" y2="26" />
+                              <line x1="26" y1="6" x2="6" y2="26" />
+                            </g>
+                          </svg>
+                        ) : <span aria-hidden="true">・</span>)}
+                        <span className={`collaboration-name ${selected.type === "official" && collaborationNames.length > 1 ? (i % 2 === 0 ? "collaboration-name-left" : "collaboration-name-right") : ""}`}>{name}</span>
+                      </span>
+                    ))}
+                  </div>
+                </section>
+              )}
+              {selected.type === "voluntary" && (
+                <div className="voluntary-creation">DANCER'S CREATION</div>
+              )}
+
               <div className="detail-section-label">
                 ABOUT THE NUMBER{" "}
                 <span>01</span>
@@ -1369,31 +958,6 @@ export default function App() {
                   selected.description
                 }
               </p>
-
-              {selected.instructors
-                .length > 0 && (
-                <>
-                  <div className="detail-section-label">
-                    INSTRUCTORS{" "}
-                    <span>
-                      02
-                    </span>
-                  </div>
-
-                  <p className="detail-instructors">
-                    {selected.instructors
-                      .map(
-                        (
-                          member,
-                        ) =>
-                          member.name,
-                      )
-                      .join(
-                        " × ",
-                      )}
-                  </p>
-                </>
-              )}
 
               <div className="detail-section-label">
                 MEMBERS{" "}
@@ -1409,51 +973,14 @@ export default function App() {
                 </span>
               </div>
 
-              <div className="member-grid">
-                {selected.members.map(
-                  (member) => (
-                    <div
-                      className="member"
-                      key={
-                        member.id
-                      }
-                    >
-                      <div className="member-photo">
-                        {member.photo ? (
-                          <img
-                            src={
-                              member.photo
-                            }
-                            alt={
-                              member.name
-                            }
-                            loading="lazy"
-                          />
-                        ) : (
-                          <span
-                            aria-hidden="true"
-                          >
-                            {
-                              member.name
-                            }
-                          </span>
-                        )}
-                      </div>
-
-                      <span className="member-name">
-                        {
-                          member.name
-                        }
-                      </span>
-                    </div>
-                  ),
-                )}
-              </div>
+              <ul className="member-name-list" aria-label="出演メンバー">
+                {selected.members.map((member) => (
+                  <li key={member.id}>{member.name}</li>
+                ))}
+              </ul>
 
               <p className="detail-end">
-                THE JOURNEY
-                CONTINUES. — 11TH
-                ANNIVERSARY
+                Next grooove
               </p>
             </div>
           </section>
