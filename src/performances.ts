@@ -211,7 +211,6 @@ export const performances: Performance[] = [
       "A062",
       "A073",
       "A079",
-      "A086",
       "A093",
       "A100",
       "A106",
