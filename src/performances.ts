@@ -142,11 +142,16 @@ const performanceData: Performance[] = [
   },
   {
     id: "M06",
-    title: "御徒町 FUNK",
-    genre: "OLDSCHOOL",
+    title: "御徒町FUNK",
+    genre: "OLD SCHOOL",
     type: "voluntary",
     instructors: [],
-    description: "",
+    description: 
+    `新しいものもいいけど、古いものはやっぱりカッコいい。
+    古き良きストリートダンスの空気感を、自分たちらしく表現します。
+    
+    上野と秋葉原のあいだ。アメ横の喧騒と、ちょっとディープな街の空気。
+    そんな雑多な御徒町のように、ちょっとクセのあるFUNKをお届けします。`,
     accent: getAccent("green"),
     members: getMembers(
       "A014",

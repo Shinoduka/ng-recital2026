@@ -625,7 +625,7 @@ export default function App() {
               setShowCards(true)
             }
           >
-            EXPLORE THE NUMBERS{" "}
+            INTO THE GROOOVE{" "}
             <span aria-hidden="true">
               ↗
             </span>
