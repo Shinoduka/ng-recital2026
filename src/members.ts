@@ -55,7 +55,6 @@ export const members: Member[] = [
   // { id: "A164", name: "ヒロ", furigana: "ひろ" },
   // { id: "A166", name: "もっちー", furigana: "もっちー" },
   // { id: "A167", name: "カズキ", furigana: "かずき" },
-  // { id: "A173", name: "Constantin", furigana: "こんすたんてぃん" },
   // { id: "A174", name: "あきら", furigana: "あきら" },
   //ここから出演者
   { id: "A002", name: "zilch", furigana: "ぢる" },
@@ -125,6 +124,7 @@ export const members: Member[] = [
   { id: "A170", name: "も", furigana: "もつ" },
   { id: "A171", name: "しゅーま", furigana: "しゅーま" },
   { id: "A172", name: "けいすけ", furigana: "けいすけ" },
+  { id: "A173", name: "Constantin", furigana: "こんすたんてぃん" },
   { id: "A175", name: "まこと", furigana: "まこと" },
 ];
 
