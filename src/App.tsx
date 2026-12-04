@@ -110,6 +110,8 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected]);
 
+  const isAnniversary = selected?.id === "M10";
+
   // OP (M01) is a collaboration between its choreographer and the instructors.
   const collaborationNames = selected
     ? [
@@ -120,7 +122,7 @@ export default function App() {
     : [];
 
   useLayoutEffect(() => {
-    if (!selected || selected.type !== "official" || !stageRef.current) return;
+    if (!selected || (!isAnniversary && selected.type !== "official") || !stageRef.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
@@ -131,10 +133,18 @@ export default function App() {
         // Keep the road's endpoint orientation continuous through the crossing.
         const roadA = { x1: 15, y1: -30, x2: -29, y2: 61 };
         const roadB = { x1: 17, y1: -30, x2: 61, y2: 61 };
-        const bigA = { x1: -6, y1: -6, x2: 38, y2: 38 };
-        const bigB = { x1: 38, y1: -6, x2: -6, y2: 38 };
-        const endA = { x1: 6, y1: 6, x2: 26, y2: 26 };
-        const endB = { x1: 26, y1: 6, x2: 6, y2: 26 };
+        const bigA = isAnniversary
+          ? { x1: 5, y1: -6, x2: 5, y2: 38 }
+          : { x1: -6, y1: -6, x2: 38, y2: 38 };
+        const bigB = isAnniversary
+          ? { x1: 27, y1: -6, x2: 27, y2: 38 }
+          : { x1: 38, y1: -6, x2: -6, y2: 38 };
+        const endA = isAnniversary
+          ? { x1: 10, y1: 3, x2: 10, y2: 29 }
+          : { x1: 6, y1: 6, x2: 26, y2: 26 };
+        const endB = isAnniversary
+          ? { x1: 22, y1: 3, x2: 22, y2: 29 }
+          : { x1: 26, y1: 6, x2: 6, y2: 26 };
         gsap.set(a, { attr: roadA });
         gsap.set(b, { attr: roadB });
         const tl = gsap.timeline();
@@ -146,10 +156,15 @@ export default function App() {
             { opacity: .55 }, { opacity: .9, duration: .15 }, .45)
           .to(cross.querySelectorAll(".collaboration-glow-a, .collaboration-glow-b"),
             { opacity: .55, duration: .4 }, .6);
+        if (isAnniversary) {
+          const label = stageRef.current?.querySelector(".anniversary-text");
+          if (label) tl.fromTo(label, { opacity: 0, x: 8 },
+            { opacity: 1, x: 0, duration: .4, ease: "power2.out" }, .6);
+        }
       });
     }, stageRef);
     return () => ctx.revert();
-  }, [selected]);
+  }, [selected, isAnniversary]);
 
   const clamp = (value: number) =>
     Math.max(
@@ -920,7 +935,26 @@ export default function App() {
             </div>
 
             <div className="detail-body">
-              {collaborationNames.length > 0 && (
+              {isAnniversary ? (
+                <section className="collaboration" aria-label="11周年企画">
+                  <div className="collaboration-label">ANNIVERSARY SPECIAL</div>
+                  <div className="collaboration-names">
+                    <span className="collaboration-unit" style={{ gap: ".1em" }} aria-hidden="true">
+                      <svg className="collaboration-cross" style={{ width: "1em", height: "1em", flex: "0 0 1em" }} viewBox="0 0 32 32" focusable="false">
+                        <g className="collaboration-line collaboration-line-a">
+                          <line className="collaboration-glow-a" x1="10" y1="3" x2="10" y2="29" />
+                          <line x1="10" y1="3" x2="10" y2="29" />
+                        </g>
+                        <g className="collaboration-line collaboration-line-b">
+                          <line className="collaboration-glow-b" x1="22" y1="3" x2="22" y2="29" />
+                          <line x1="22" y1="3" x2="22" y2="29" />
+                        </g>
+                      </svg>
+                      <span className="anniversary-text">周年企画</span>
+                    </span>
+                  </div>
+                </section>
+              ) : collaborationNames.length > 0 && (
                 <section className="collaboration" aria-label="コレオグラファー">
                   <div className="collaboration-label">CHOREOGRAPHERS</div>
                   <div className="collaboration-names" aria-label={collaborationNames.join(selected.type === "official" ? " × " : "・")}>
@@ -944,7 +978,7 @@ export default function App() {
                   </div>
                 </section>
               )}
-              {selected.type === "voluntary" && (
+              {!isAnniversary && selected.type === "voluntary" && (
                 <div className="voluntary-creation">DANCER'S CREATION</div>
               )}
 
