@@ -14,7 +14,14 @@ export type Performance = {
   coverPosition?: string;
 };
 
-export const performances: Performance[] = [
+const STORAGE_BUCKET = "pamphlet-464001.firebasestorage.app";
+
+const getCover = (id: string): string => {
+  const path = encodeURIComponent(`2026/performance/${id}.webp`);
+  return `https://firebasestorage.googleapis.com/v0/b/${STORAGE_BUCKET}/o/${path}?alt=media`;
+};
+
+const performanceData: Performance[] = [
   //official
   {
     id: "M01",
@@ -66,7 +73,7 @@ export const performances: Performance[] = [
     title: "じゅにちともや",
     genre: "HIPHOP",
     type: "official",
-    instructors: getMembers("友哉","じゅにち"),
+    instructors: getMembers("友哉", "じゅにち"),
     description: "",
     accent: getAccent("yellow"),
     members: getMembers(
@@ -156,7 +163,7 @@ export const performances: Performance[] = [
     title: "macotsuだみあん",
     genre: "FREESTYLE",
     type: "official",
-    instructors: getMembers("macotsu_","だみあん"),
+    instructors: getMembers("macotsu_", "だみあん"),
     description: "",
     accent: getAccent("orange"),
     members: getMembers(
@@ -172,7 +179,6 @@ export const performances: Performance[] = [
       "A169",
       "A175"
     ),
-    cover: "/covers/M07.jpg"
   },
   {
     id: "M08",
@@ -193,14 +199,13 @@ export const performances: Performance[] = [
       "A116",
       "A135"
     ),
-    cover: "/covers/sample.jpg"
   },
   {
     id: "M09",
     title: "sooonic",
     genre: "WAACK",
     type: "official",
-    instructors: getMembers("のぶゆき","ゆーき","ゆ"),
+    instructors: getMembers("のぶゆき", "ゆーき", "ゆ"),
     description: "",
     accent: getAccent("purple"),
     members: getMembers(
@@ -268,7 +273,7 @@ export const performances: Performance[] = [
       "A157",
       "A158",
       "A165",
-      "A170",
+      "A170"
     ),
   },
   {
@@ -290,7 +295,7 @@ export const performances: Performance[] = [
     title: "pzlryo",
     genre: "HIPHOP×JAZZ",
     type: "official",
-    instructors: getMembers("ぱずる","ryo"),
+    instructors: getMembers("ぱずる", "ryo"),
     description: "",
     accent: getAccent("orange"),
     members: getMembers(
@@ -346,7 +351,7 @@ export const performances: Performance[] = [
     title: "ゆうへいサト",
     genre: "JAZZHIPHOP",
     type: "official",
-    instructors: getMembers("ゆうへい","サト"),
+    instructors: getMembers("ゆうへい", "サト"),
     description: "",
     accent: getAccent("pink"),
     members: getMembers(
@@ -384,7 +389,7 @@ export const performances: Performance[] = [
     title: "みずきカツオ",
     genre: "LOCK",
     type: "official",
-    instructors: getMembers("A046","A118"),
+    instructors: getMembers("A046", "A118"),
     description: "",
     accent: getAccent("blue"),
     members: getMembers(
@@ -422,3 +427,8 @@ export const performances: Performance[] = [
     ),
   },
 ];
+
+export const performances: Performance[] = performanceData.map((p) => ({
+  ...p,
+  cover: getCover(p.id),
+}));
