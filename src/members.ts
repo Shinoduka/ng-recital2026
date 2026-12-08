@@ -55,7 +55,7 @@ export const members: Member[] = [
   // { id: "A164", name: "ヒロ", furigana: "ひろ" },
   // { id: "A166", name: "もっちー", furigana: "もっちー" },
   // { id: "A167", name: "カズキ", furigana: "かずき" },
-  // { id: "A174", name: "あきら", furigana: "あきら" },
+  // { id: "A173", name: "Constantin", furigana: "こんすたんてぃん" },
   //ここから出演者
   { id: "A002", name: "zilch", furigana: "ぢる" },
   { id: "A005", name: "macotsu_", furigana: "まこつ" },
@@ -86,7 +86,7 @@ export const members: Member[] = [
   { id: "A084", name: "ryo", furigana: "りょう" },
   { id: "A091", name: "ろせお", furigana: "ろせお" },
   { id: "A092", name: "こうへい", furigana: "こうへい" },
-  { id: "A093", name: "O-Ryu", furigana: "おりゅう" },
+  { id: "A093", name: "ORyuんぽす", furigana: "おりゅう" },//band名から変更
   { id: "A099", name: "だみあん", furigana: "だみあん" },
   { id: "A100", name: "しの", furigana: "しの" },
   { id: "A106", name: "てゃ", furigana: "けんた" },
@@ -121,10 +121,10 @@ export const members: Member[] = [
   { id: "A165", name: "てつと", furigana: "てつと" },
   { id: "A168", name: "へっしー", furigana: "へっしー" },
   { id: "A169", name: "しじみ", furigana: "しじみ" },
-  { id: "A170", name: "も", furigana: "もつ" },
+  { id: "A170", name: "Motsu", furigana: "もつ" },
   { id: "A171", name: "しゅーま", furigana: "しゅーま" },
   { id: "A172", name: "けいすけ", furigana: "けいすけ" },
-  { id: "A173", name: "Constantin", furigana: "こんすたんてぃん" },
+  { id: "A174", name: "あきら", furigana: "あきら" },
   { id: "A175", name: "まこと", furigana: "まこと" },
 ];
 

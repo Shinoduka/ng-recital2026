@@ -57,10 +57,14 @@ const performanceData: Performance[] = [
   {
     id: "M02",
     title: "汚姉妹",
-    genre: "FREESTYLE DRUNK",
+    genre: "FREESTYLE",
     type: "voluntary",
     instructors: [],
-    description: "",
+    description: 
+    `酒癖・品性・記憶力に難あり。
+    そんな3人が奇跡的に集結した「汚姉妹」。
+    普段は酒に飲まれていますが、今日ばかりは音に乗ります。
+    日頃の失態を帳消しにするべく、全力でぶちかまします！`,
     accent: getAccent("blue"),
     members: getMembers(
       "A119",
@@ -98,7 +102,7 @@ const performanceData: Performance[] = [
       "A135",
       "A157",
       "A172",
-      "A173"
+      "A174"
     ),
   },
   {
@@ -284,10 +288,10 @@ const performanceData: Performance[] = [
   {
     id: "M11",
     title: "twilight",
-    genre: "FREESTYLE JAZZHIPHOP",
+    genre: "JAZZHIPHOP",
     type: "voluntary",
     instructors: [],
-    description: "",
+    description: `星の瞬きと共に消えそうだろ！`,
     accent: getAccent("pink"),
     members: getMembers(
       "A050",
@@ -313,7 +317,7 @@ const performanceData: Performance[] = [
       "A149",
       "A150",
       "A151",
-      "A173"
+      "A174"
     ),
   },
   {
@@ -322,7 +326,7 @@ const performanceData: Performance[] = [
     genre: "FREESTYLE WAACK",
     type: "voluntary",
     instructors: [],
-    description: "",
+    description: `強く、美しく`,
     accent: getAccent("purple"),
     members: getMembers(
       "A045",
@@ -341,7 +345,12 @@ const performanceData: Performance[] = [
     genre: "LOCK",
     type: "voluntary",
     instructors: [],
-    description: "",
+    description: 
+    `㊗️結成5周年🎉👏
+    今回はいつものKleinersらしさに更にアップデートをかけたネタをお届けします！！
+    まるでKleinerのようなあらゆるフレーバーのLockスタイルをご堪能ください🍸
+    くれぐれも酔いすぎには気をつけて💁
+    ※お酒は20歳になってから`,
     accent: getAccent("blue"),
     members: getMembers(
       "A014",
