@@ -295,3 +295,49 @@
     padding-bottom: 8px;
   }
 }
+
+/* Detail navigation */
+.overdrive-stage .collaboration-detail .close-button {
+  position: sticky;
+  top: 0;
+  right: auto;
+  z-index: 23;
+
+  display: flex;
+  width: 100%;
+  height: calc(52px + env(safe-area-inset-top, 0px));
+  margin: 0;
+  padding: env(safe-area-inset-top, 0px) 6% 0;
+
+  justify-content: flex-end;
+  align-items: center;
+
+  border: none;
+  border-radius: 0;
+  background: #0c1320;
+}
+
+/* CLOSE button appearance */
+.overdrive-stage .collaboration-detail .close-button span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 16px;
+  border: 1px solid #ffffff66;
+  border-radius: 30px;
+
+  font-size: 10px;
+  letter-spacing: .16em;
+}
+
+/* Remove unnecessary top space without a cover */
+.overdrive-stage .collaboration-detail .detail-hero-content {
+  padding-top: 20px;
+}
+
+/* Preserve the existing photo fade */
+.overdrive-stage .collaboration-detail
+.detail-cover + .detail-hero-content {
+  padding-top: 0;
+}

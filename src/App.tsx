@@ -507,11 +507,13 @@ export default function App() {
         aria-hidden="true"
       />
 
-      <header className="site-header">
-        <span>{texts.date}</span>
-        <span>{texts.years}</span>
-      </header>
-
+      {!selected && (
+        <header className="site-header">
+          <span>{texts.date}</span>
+          <span>{texts.years}</span>
+        </header>
+      )}
+      
       <div
         className={`road-title ${
           showCards
