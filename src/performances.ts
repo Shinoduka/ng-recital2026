@@ -191,11 +191,13 @@ const performanceData: Performance[] = [
   },
   {
     id: "M08",
-    title: "ﾃﾞﾋﾞﾙｽｺｰﾋﾟｵﾝ 2",
-    genre: "STREET MIX",
+    title: "🦂Devil Scorpion 2🦂",
+    genre: "学園、素人",
     type: "voluntary",
     instructors: [],
-    description: "",
+    description: 
+    `24時間ひとつ屋根の下！男子校のリアルな日常！？
+    ー全寮制の学園を舞台に、個性豊かな寮生たちの日常に密着。朝練の風景から消灯後の秘密の語り合いまで、閉ざされた空間だからこそ生ま…`,
     accent: getAccent("white"),
     members: getMembers(
       "A019",
@@ -215,7 +217,9 @@ const performanceData: Performance[] = [
     genre: "WAACK",
     type: "official",
     instructors: getMembers("のぶゆき", "ゆーき", "ゆ"),
-    description: "",
+    description: 
+    `sooonicナンバー、今年もやります！昨年に引き続き2回目、総勢23人でさらにパワーアップしたナンバーをお届けします。
+    腕も絆も、また引っ張って、絡まっては、解いて。涙が出るほど回した、その気持ちの名前はカトリーナ。23人のこれからもを、ずっと。`,
     accent: getAccent("purple"),
     members: getMembers(
       "A014",
@@ -302,10 +306,15 @@ const performanceData: Performance[] = [
   {
     id: "M12",
     title: "pzlryo",
-    genre: "HIPHOP×JAZZ",
+    genre: "Hiphop & Jazz",
     type: "official",
     instructors: getMembers("ぱずる", "ryo"),
-    description: "",
+    description: 
+    `同い年でMBTIまで一緒（!?）な2人が作る、異色のコラボナンバー！
+    ぱずるのHiphopとryoのJazz…それぞれのカラーを詰め込んだ、２つのジャンルが共存するショーケース！
+    曲ごとにガラッと変わるテイストにも注目です！
+    ダンス初挑戦のメンバーも自主練を重ねて頑張ってくれました！
+    最後までお楽しみください！`,
     accent: getAccent("orange"),
     members: getMembers(
       "A008",
