@@ -78,7 +78,8 @@ const performanceData: Performance[] = [
     genre: "HIPHOP",
     type: "official",
     instructors: getMembers("友哉", "じゅにち"),
-    description: "",
+    description: 
+    `同い年で真逆な２人の振付師が思い思いのHIPHOPをミックスして作ったナンバーです。20人の練習を重ねてきたメンバー・理論派のともや・感覚派のじゅにちで一緒に作りあげるショーの空気感の移り変わりを楽しんでください！`,
     accent: getAccent("yellow"),
     members: getMembers(
       "A016",
@@ -107,11 +108,12 @@ const performanceData: Performance[] = [
   },
   {
     id: "M04",
-    title: "白百合学園",
-    genre: "JAZZHIPHOP",
+    title: "へるたぁ♡すけるたぁ",
+    genre: "爆裂オカマダンス",
     type: "voluntary",
     instructors: [],
-    description: "",
+    description: 
+    `白百合学園をご存知ですか？由緒正しいミッション系の中高一貫教育を行う女子校で、九段下、函館、仙台、湘南、各地に姉妹校があります。白い百合の花言葉は、純潔、無垢、威厳。それから、ハゲ、チビ、デブ。全てを兼ね備えた私たち。お母さん、こんな風に育ててくれてありがとう。どうぞ、私たちの晴れ姿を最後までご堪能くださいませ。`,
     accent: getAccent("pink"),
     members: getMembers(
       "A002",
@@ -173,7 +175,8 @@ const performanceData: Performance[] = [
     genre: "FREESTYLE",
     type: "official",
     instructors: getMembers("macotsu_", "だみあん"),
-    description: "",
+    description: 
+    `ち◯ぽを振り回せ！！！`,
     accent: getAccent("orange"),
     members: getMembers(
       "A005",
@@ -216,7 +219,7 @@ const performanceData: Performance[] = [
     title: "sooonic",
     genre: "WAACK",
     type: "official",
-    instructors: getMembers("のぶゆき", "ゆーき", "ゆ"),
+    instructors: getMembers("のぶゆき", "ゆーき", "ゆうと"),
     description: 
     `sooonicナンバー、今年もやります！昨年に引き続き2回目、総勢23人でさらにパワーアップしたナンバーをお届けします。
     腕も絆も、また引っ張って、絡まっては、解いて。涙が出るほど回した、その気持ちの名前はカトリーナ。23人のこれからもを、ずっと。`,
@@ -254,7 +257,7 @@ const performanceData: Performance[] = [
     genre: "COPY",
     type: "official",
     instructors: [],
-    description: "Next grooove結成年度から今年度までの11年間を、流行った曲のコピーダンスで振り返る企画ナンバー！みんなで盛り上がろう！！",
+    description: "（仮）Next grooove結成年度から今年度までの11年間を、流行った曲のコピーダンスで振り返る企画ナンバー！みんなで盛り上がろう！！",
     accent: getAccent("white"),
     members: getMembers(
       "A002",
@@ -306,7 +309,7 @@ const performanceData: Performance[] = [
   {
     id: "M12",
     title: "pzlryo",
-    genre: "Hiphop & Jazz",
+    genre: "HIPHOP & JAZZ",
     type: "official",
     instructors: getMembers("ぱずる", "ryo"),
     description: 
@@ -332,7 +335,7 @@ const performanceData: Performance[] = [
   {
     id: "M13",
     title: "Gay moon🌙",
-    genre: "FREESTYLE WAACK",
+    genre: "FREESTYLE",
     type: "voluntary",
     instructors: [],
     description: `強く、美しく`,
@@ -400,7 +403,8 @@ const performanceData: Performance[] = [
     genre: "HIPHOP",
     type: "voluntary",
     instructors: [],
-    description: "",
+    description: 
+    `大鯰不在ですが中鯰小鯰フレーバー全開HIPJOPでお送りします！`,
     accent: getAccent("yellow"),
     members: getMembers(
       "A077",
@@ -410,7 +414,7 @@ const performanceData: Performance[] = [
   {
     id: "M17",
     title: "みずきカツオ",
-    genre: "LOCK",
+    genre: "LOCK & SOUL",
     type: "official",
     instructors: getMembers("A046", "A118"),
     description: "",
