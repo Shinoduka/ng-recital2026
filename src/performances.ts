@@ -263,7 +263,10 @@ const performanceData: Performance[] = [
     genre: "COPY",
     type: "official",
     instructors: [],
-    description: "（仮）Next grooove結成年度から今年度までの11年間を、流行った曲のコピーダンスで振り返る企画ナンバー！みんなで盛り上がろう！！",
+    description: 
+    `この曲知ってる？
+    このダンス知ってる？
+    知ってる曲なら踊らにゃ損損！`,
     accent: getAccent("white"),
     members: getMembers(
       "A002",
