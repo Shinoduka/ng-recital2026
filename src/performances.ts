@@ -74,7 +74,7 @@ const performanceData: Performance[] = [
   },
   {
     id: "M03",
-    title: "じゅにちともや",
+    title: "-HIPHOP-",
     genre: "HIPHOP",
     type: "official",
     instructors: getMembers("友哉", "じゅにち"),
@@ -124,10 +124,16 @@ const performanceData: Performance[] = [
   {
     id: "M05",
     title: "BBsp",
-    genre: "JAZZHIPHOP",
+    genre: "井戸端会議",
     type: "voluntary",
     instructors: [],
-    description: "",
+    description: 
+    `メンズスペシャル？
+    レディーススペシャル？
+    いいえ、私たちはババアスペシャル
+    
+    今日のお夕飯どうしましょう？
+    ババスペ見逃した方達を筑前煮にしようかしら`,
     accent: getAccent("pink"),
     members: getMembers(
       "A055",
@@ -171,7 +177,7 @@ const performanceData: Performance[] = [
   },
   {
     id: "M07",
-    title: "macotsuだみあん",
+    title: "-FREESTYLE-",
     genre: "FREESTYLE",
     type: "official",
     instructors: getMembers("macotsu_", "だみあん"),
@@ -216,7 +222,7 @@ const performanceData: Performance[] = [
   },
   {
     id: "M09",
-    title: "sooonic",
+    title: "-WAACK-",
     genre: "WAACK",
     type: "official",
     instructors: getMembers("のぶゆき", "ゆーき", "ゆうと"),
@@ -308,7 +314,7 @@ const performanceData: Performance[] = [
   },
   {
     id: "M12",
-    title: "pzlryo",
+    title: "-HIPHOP JAZZ MIX-",
     genre: "HIPHOP & JAZZ",
     type: "official",
     instructors: getMembers("ぱずる", "ryo"),
@@ -374,7 +380,7 @@ const performanceData: Performance[] = [
   },
   {
     id: "M15",
-    title: "ゆうへいサト",
+    title: "-JAZZHIPHOP-",
     genre: "JAZZHIPHOP",
     type: "official",
     instructors: getMembers("ゆうへい", "サト"),
@@ -413,7 +419,7 @@ const performanceData: Performance[] = [
   },
   {
     id: "M17",
-    title: "みずきカツオ",
+    title: "-LOCK-",
     genre: "LOCK & SOUL",
     type: "official",
     instructors: getMembers("A046", "A118"),

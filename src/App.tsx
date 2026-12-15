@@ -857,10 +857,10 @@ export default function App() {
                   )}
                 </span>
 
-                <small>
+                {/* <small>
                   ↑ DRAG / SWIPE /
                   SCROLL ↓
-                </small>
+                </small> */}
               </div>
             </div>
           )}
@@ -980,13 +980,10 @@ export default function App() {
                   </div>
                 </section>
               )}
-              {!isAnniversary && selected.type === "voluntary" && (
-                <div className="voluntary-creation">DANCER'S CREATION</div>
-              )}
+              
 
               <div className="detail-section-label">
                 ABOUT THE NUMBER{" "}
-                <span>01</span>
               </div>
 
               <p className="detail-description">
