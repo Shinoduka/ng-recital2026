@@ -254,17 +254,81 @@ export default function App() {
   );
 
   const returnFocusRef = useRef<HTMLElement | null>(null);
+  const closingDetailRef = useRef(false);
+
+  // Keep the browser history in sync with the three pamphlet screens.
+  useEffect(() => {
+    const history = window.history;
+
+    const restoreScreen = () => {
+      closingDetailRef.current = false;
+      motionRef.current?.kill();
+      if (wheelTimer.current) clearTimeout(wheelTimer.current);
+      pointer.current = null;
+      setDragging(false);
+
+      const state = history.state?.overdrive;
+      if (state?.screen === "detail") {
+        const index = performances.findIndex((p) => p.id === state.performanceId);
+        if (index >= 0) {
+          positionRef.current = index;
+          activeRef.current = index;
+          setPosition(index);
+          setActive(index);
+          setShowCards(true);
+          setSelected(performances[index]);
+          return;
+        }
+      }
+      setSelected(null);
+      setShowCards(state?.screen === "cards");
+      if (state?.screen === "cards" && typeof state.index === "number") {
+        const index = Math.max(0, Math.min(performances.length - 1, state.index));
+        positionRef.current = index;
+        activeRef.current = index;
+        setPosition(index);
+        setActive(index);
+      }
+    };
+
+    // Preserve existing entries on reload and React StrictMode remounts.
+    if (!history.state?.overdrive) {
+      history.replaceState({ ...history.state, overdrive: { screen: "home" } }, "");
+    }
+    restoreScreen();
+    window.addEventListener("popstate", restoreScreen);
+    return () => window.removeEventListener("popstate", restoreScreen);
+  }, []);
+
+  const enterCards = () => {
+    const history = window.history;
+    if (history.state?.overdrive?.screen !== "cards") {
+      history.pushState({ ...history.state, overdrive: { screen: "cards", index: activeRef.current } }, "");
+    }
+    setShowCards(true);
+  };
 
   const openDetail = (performance: Performance, card?: HTMLElement) => {
     if (Date.now() < blockTapUntil.current || selected) return;
     motionRef.current?.kill();
     if (wheelTimer.current) clearTimeout(wheelTimer.current);
+    const history = window.history;
+    if (history.state?.overdrive?.screen === "detail" || closingDetailRef.current) return;
     returnFocusRef.current = card ?? null;
+    const index = performances.findIndex((p) => p.id === performance.id);
+    history.replaceState({ ...history.state, overdrive: { screen: "cards", index } }, "");
+    history.pushState({ ...history.state, overdrive: { screen: "detail", performanceId: performance.id } }, "");
     setSelected(performance);
   };
 
   const closeDetail = () => {
-    setSelected(null);
+    if (closingDetailRef.current) return;
+    if (window.history.state?.overdrive?.screen === "detail") {
+      closingDetailRef.current = true;
+      window.history.back();
+    } else {
+      setSelected(null);
+    }
   };
 
   useLayoutEffect(() => {
@@ -623,9 +687,7 @@ export default function App() {
         <div className="start-controls">
           <button
             type="button"
-            onClick={() =>
-              setShowCards(true)
-            }
+            onClick={enterCards}
           >
             INTO THE GROOOVE{" "}
             <span aria-hidden="true">
