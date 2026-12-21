@@ -426,7 +426,10 @@ const performanceData: Performance[] = [
     genre: "LOCK & SOUL",
     type: "official",
     instructors: getMembers("A046", "A118"),
-    description: "",
+    description: 
+    `異なるバックグラウンドを持つ2人の振付師、「カツオ」と「Mizuki」がタッグを組んだスペシャルナンバー！
+    海水と淡水が混ざり合う「汽水域」のように2人のスタイルが融合し、そこへ個性あふれる29名のダンサーが集結しました。
+    今回はNext Groooveの発表会史上最多となる、圧巻の31名で踊ります！多様な生き物が息づく豊かな水域のごとく、31人全員でひとつの船に乗り込み大海原へ漕ぎ出すように、それぞれの魅力がぶつかり合い、溶け合うステージをお届けします！`,
     accent: getAccent("blue"),
     members: getMembers(
       "A014",
