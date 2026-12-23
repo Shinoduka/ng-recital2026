@@ -10,14 +10,13 @@ export const NOTE_COLLECTION = "pamphletNotes_2026";
 function getNoteApp() {
   const existing = getApps().find((app) => app.name === APP_NAME);
   if (existing) return existing;
-  const apiKey = import.meta.env.VITE_FIREBASE_API_KEY;
-  const appId = import.meta.env.VITE_FIREBASE_APP_ID;
-  if (!apiKey || !appId) throw new Error("Firebase web config is missing");
-  return initializeApp({
+  const apiKey = "AIzaSyDiBY3IUi5soZeCAdQZXxfyl0RvfK5vDt0";
+  const appId = "1:955373146313:web:9fc51c75d00d1cb159fd18";
+    return initializeApp({
     apiKey,
     appId,
     projectId: PROJECT_ID,
-    authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || `${PROJECT_ID}.firebaseapp.com`,
+    authDomain: "pamphlet-464001.firebaseapp.com",
   }, APP_NAME);
 }
 
