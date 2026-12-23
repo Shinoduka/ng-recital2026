@@ -88,3 +88,46 @@
   padding: 8px 12px;
   border-radius: 999px;
 }
+
+/* コメントボタンを組み込んだヘッダー */
+.site-header.site-header--notes {
+  top: max(10px, env(safe-area-inset-top));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* 日付と周年表記 */
+.ng-header-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 9px;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+}
+
+/* 絶対位置を解除してヘッダー内に配置 */
+.site-header--notes .ng-note-trigger--floating {
+  position: static;
+  inset: auto;
+  pointer-events: auto;
+  flex-shrink: 0;
+
+  min-height: 44px;
+  padding: 8px 12px;
+  gap: 7px;
+  border-radius: 999px;
+}
+
+.site-header--notes .ng-note-trigger strong {
+  font-size: 11px;
+}
+
+/* スマホではタイトルの上部に余白を確保 */
+@media (max-width: 600px) {
+  .overdrive-stage--cards .road-title--small {
+    top: max(72px, 12svh);
+  }
+}

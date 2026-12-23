@@ -601,12 +601,32 @@ export default function App() {
       />
 
       {!selected && (
-        <header className="site-header">
-          <span>{texts.date}</span>
-          <span>{texts.years}</span>
+        <header
+          className={`site-header ${
+            showCards ? "site-header--notes" : ""
+          }`}
+        >
+          {showCards ? (
+            <>
+              <div className="ng-header-meta">
+                <span>{texts.date}</span>
+                <span>{texts.years}</span>
+              </div>
+
+              <NoteTrigger
+                variant="floating"
+                onClick={openNote}
+              />
+            </>
+          ) : (
+            <>
+              <span>{texts.date}</span>
+              <span>{texts.years}</span>
+            </>
+          )}
         </header>
       )}
-      
+
       <div
         className={`road-title ${
           showCards
@@ -1102,7 +1122,6 @@ export default function App() {
                 ))}
               </ul>
 
-              <NoteTrigger variant="detail" onClick={openNote} />
               <p className="detail-end">
                 Next grooove
               </p>
@@ -1110,19 +1129,11 @@ export default function App() {
           </section>
         </div>
       )}
-      {showCards && !selected && (
-        <NoteTrigger
-          variant={active === performances.length - 1 ? "final" : "floating"}
-          onClick={openNote}
-        />
-      )}
-      <LeaveNote
-        key={selected?.id ?? "overall"}
-        open={noteOpen}
-        performanceId={selected?.id ?? null}
-        performanceTitle={selected?.title}
-        onClose={closeNote}
-      />
+    <LeaveNote
+      open={noteOpen}
+      performanceId={null}
+      onClose={closeNote}
+    />
     </main>
   );
 }
