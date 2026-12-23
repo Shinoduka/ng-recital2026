@@ -131,3 +131,63 @@
     top: max(72px, 12svh);
   }
 }
+
+/* 最後のナンバーでコメントボタンを強調 */
+.site-header--notes .ng-note-trigger--final {
+  position: static;
+  inset: auto;
+  pointer-events: auto;
+  flex-shrink: 0;
+
+  padding: 12px 16px;
+  min-height: 54px;
+  border-radius: 14px;
+  border: none;
+
+  background: linear-gradient(
+    135deg,
+    #81d6ca 0%,
+    #d3ebe8 100%
+  );
+
+  color: #10262e;
+
+  box-shadow:
+    0 0 20px #81d6ca55,
+    0 4px 20px #0003;
+
+  animation: note-emphasis 0.45s ease-out both;
+}
+
+.site-header--notes .ng-note-trigger--final strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.site-header--notes .ng-note-trigger--final small {
+  display: block;
+  font-size: 10px;
+  color: #25464c;
+}
+
+.site-header--notes .ng-note-trigger--final .ng-note-arrow {
+  display: inline;
+  color: #10262e;
+}
+
+@keyframes note-emphasis {
+  from {
+    transform: scale(0.92);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header--notes .ng-note-trigger--final {
+    animation: none;
+  }
+}

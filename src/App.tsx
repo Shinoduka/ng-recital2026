@@ -614,7 +614,11 @@ export default function App() {
               </div>
 
               <NoteTrigger
-                variant="floating"
+                variant={
+                  active === performances.length - 1
+                    ? "final"
+                    : "floating"
+                }
                 onClick={openNote}
               />
             </>
