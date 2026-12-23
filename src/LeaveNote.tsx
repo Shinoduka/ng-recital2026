@@ -88,7 +88,8 @@ export function LeaveNote({ open, performanceId, performanceTitle, onClose }: Pr
       saveDraft(key, "");
       setComment("");
       setStatus("success");
-    } catch {
+    } catch (error) {
+      console.error("Leave a Note 送信エラー:", error);
       setStatus("error");
     } finally {
       inFlight.current = false;
