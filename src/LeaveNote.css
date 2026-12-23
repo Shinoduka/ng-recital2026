@@ -77,3 +77,14 @@
 @keyframes ng-note-rise { from { transform: translateY(25px); opacity: .35; } to { transform: translateY(0); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .ng-note-dialog[open] { animation: none; } .ng-note-trigger { transition: none; } }
 @media (hover: hover) { .ng-note-trigger:hover { background: #1d414e; border-color: #a0dcd8; } }
+
+.ng-note-trigger--floating,
+.ng-note-trigger--final {
+  top: calc(48px + env(safe-area-inset-top, 0px));
+  right: 5%;
+  bottom: auto;
+
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 999px;
+}

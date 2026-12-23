@@ -119,7 +119,7 @@ export function LeaveNote({ open, performanceId, performanceTitle, onClose }: Pr
           <form onSubmit={submit} className="ng-note-form">
             <h2 id="ng-note-title">Leave a Note</h2>
             <p className="ng-note-subtitle">心に残ったことを、ひとこと。</p>
-            <p className="ng-note-context">{performanceTitle ? `${performanceId} / ${performanceTitle}` : "公演全体への感想"}</p>
+            <p className="ng-note-context">{performanceTitle ? `${performanceId} / ${performanceTitle}` : "公演全体への感想 (何度でも送信可能です)"}</p>
             <textarea aria-label="感想" placeholder="心に残ったシーン、好きだったナンバーなど…" value={comment} rows={4}
               maxLength={LIMIT} disabled={status === "sending"}
               onChange={(e) => { setComment(e.target.value); saveDraft(key, e.target.value); if (status === "error") setStatus("idle"); }} />
