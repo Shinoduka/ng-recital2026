@@ -4,6 +4,7 @@ import { performances, type Performance } from "./performances";
 import { texts } from "./texts";
 import "./App.css";
 import "./OverdriveBackground.css";
+import { LeaveNote, NoteTrigger } from "./LeaveNote";
 
 const INITIAL = {
   left: { x1: 158, y1: 170, x2: 30, y2: 569 },
@@ -35,6 +36,8 @@ export default function App() {
   const [active, setActive] = useState(0);
   const [selected, setSelected] = useState<Performance | null>(null);
   const [showCards, setShowCards] = useState(false);
+  const [noteOpen, setNoteOpen] = useState(false);
+  const closingNoteRef = useRef(false);
 
 
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -83,7 +86,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (!selected) return;
+    if (!selected || noteOpen) return;
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -108,7 +111,7 @@ export default function App() {
       document.removeEventListener("keydown", onKey);
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selected]);
+  }, [selected, noteOpen]);
 
   const isAnniversary = selected?.id === "M10";
 
@@ -268,6 +271,8 @@ export default function App() {
       setDragging(false);
 
       const state = history.state?.overdrive;
+      closingNoteRef.current = false;
+      setNoteOpen(state?.noteOpen === true);
       if (state?.screen === "detail") {
         const index = performances.findIndex((p) => p.id === state.performanceId);
         if (index >= 0) {
@@ -300,6 +305,30 @@ export default function App() {
     return () => window.removeEventListener("popstate", restoreScreen);
   }, []);
 
+  const openNote = () => {
+    const history = window.history;
+    const state = history.state?.overdrive;
+    if (state?.noteOpen || closingDetailRef.current || closingNoteRef.current) return;
+    motionRef.current?.kill();
+    if (wheelTimer.current) clearTimeout(wheelTimer.current);
+    const screen = selected
+      ? { screen: "detail", performanceId: selected.id }
+      : { screen: showCards ? "cards" : "home", index: activeRef.current };
+    history.replaceState({ ...history.state, overdrive: screen }, "");
+    history.pushState({ ...history.state, overdrive: { ...screen, noteOpen: true } }, "");
+    setNoteOpen(true);
+  };
+
+  const closeNote = () => {
+    if (closingNoteRef.current) return;
+    if (window.history.state?.overdrive?.noteOpen) {
+      closingNoteRef.current = true;
+      window.history.back();
+    } else {
+      setNoteOpen(false);
+    }
+  };
+
   const enterCards = () => {
     const history = window.history;
     if (history.state?.overdrive?.screen !== "cards") {
@@ -322,7 +351,7 @@ export default function App() {
   };
 
   const closeDetail = () => {
-    if (closingDetailRef.current) return;
+    if (closingDetailRef.current || noteOpen) return;
     if (window.history.state?.overdrive?.screen === "detail") {
       closingDetailRef.current = true;
       window.history.back();
@@ -997,7 +1026,6 @@ export default function App() {
                 </p>
               </div>
             </div>
-
             <div className="detail-body">
               {isAnniversary ? (
                 <section className="collaboration" aria-label="11周年企画">
@@ -1074,6 +1102,7 @@ export default function App() {
                 ))}
               </ul>
 
+              <NoteTrigger variant="detail" onClick={openNote} />
               <p className="detail-end">
                 Next grooove
               </p>
@@ -1081,6 +1110,19 @@ export default function App() {
           </section>
         </div>
       )}
+      {showCards && !selected && (
+        <NoteTrigger
+          variant={active === performances.length - 1 ? "final" : "floating"}
+          onClick={openNote}
+        />
+      )}
+      <LeaveNote
+        key={selected?.id ?? "overall"}
+        open={noteOpen}
+        performanceId={selected?.id ?? null}
+        performanceTitle={selected?.title}
+        onClose={closeNote}
+      />
     </main>
   );
 }

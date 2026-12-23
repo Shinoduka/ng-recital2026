@@ -1,0 +1,18 @@
+// 既存の rules_version = '2'; service cloud.firestore { match /databases/{database}/documents { ... } } の内側へ追加。
+// 他のマッチルールは削除しないこと。広い allow read/write ルールが同じパスに適用されないことを確認。
+match /pamphletNotes_2026/{noteId} {
+  allow create: if request.auth != null
+    && request.auth.token.firebase.sign_in_provider == 'anonymous'
+    && request.resource.data.keys().hasAll(['comment', 'performanceId', 'createdAt', 'anonymousUid'])
+    && request.resource.data.keys().hasOnly(['comment', 'performanceId', 'createdAt', 'anonymousUid'])
+    && request.resource.data.comment is string
+    && request.resource.data.comment.size() >= 1
+    && request.resource.data.comment.size() <= 1000
+    && request.resource.data.comment.matches('(?s).*[^\\s].*')
+    && (request.resource.data.performanceId == null
+        || (request.resource.data.performanceId is string
+            && request.resource.data.performanceId.matches('M[0-9]{2,3}')))
+    && request.resource.data.createdAt == request.time
+    && request.resource.data.anonymousUid == request.auth.uid;
+  allow read, update, delete: if false;
+}

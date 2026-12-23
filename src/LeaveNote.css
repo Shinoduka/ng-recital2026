@@ -1,0 +1,79 @@
+/* Scoped, independent styling — no changes to the existing card styles. */
+.ng-note-trigger, .ng-note-dialog, .ng-note-dialog * { box-sizing: border-box; }
+.ng-note-trigger {
+  display: flex; align-items: center; gap: 10px;
+  font: inherit; cursor: pointer; color: #edf5f7;
+  background: rgba(9, 30, 40, .86);
+  border: 1px solid rgba(197, 234, 239, .35);
+  text-align: left; -webkit-tap-highlight-color: transparent;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.ng-note-trigger:active { transform: scale(.98); }
+.ng-note-trigger:focus-visible, .ng-note-dialog button:focus-visible { outline: 2px solid #a0dcd8; outline-offset: 3px; }
+.ng-note-trigger-label { display: flex; flex-direction: column; gap: 4px; }
+.ng-note-trigger strong { font-size: 12px; font-weight: 600; letter-spacing: .035em; white-space: nowrap; }
+.ng-note-trigger small { color: #c4d4d9; font-size: 11px; line-height: 1.5; }
+.ng-note-trigger--floating, .ng-note-trigger--final {
+  position: absolute; z-index: 110; right: max(16px, env(safe-area-inset-right));
+  bottom: calc(max(48px, 7svh) + env(safe-area-inset-bottom, 0px));
+  border-radius: 999px; min-height: 44px; padding: 10px 15px;
+  backdrop-filter: blur(12px);
+}
+.ng-note-trigger--final { padding: 12px 16px; border-radius: 14px; }
+.ng-note-trigger--detail {
+  border-radius: 12px; width: 100%; margin: 32px 0 18px;
+  padding: 17px 18px; background: rgba(10, 30, 40, .74);
+}
+.ng-note-trigger--detail strong, .ng-note-trigger--final strong { font-size: 16px; }
+.ng-note-arrow { margin-left: auto; font-size: 18px; color: #b8deda; }
+.ng-note-dialog {
+  --note-vh: 100dvh; --note-keyboard: 0px;
+  position: fixed; inset: auto 0 var(--note-keyboard) 0;
+  width: min(100%, 560px); max-width: 100%; max-height: calc(var(--note-vh) - 12px);
+  margin: 0 auto; padding: 0; overflow: auto; overscroll-behavior: contain;
+  border: 1px solid #53717c; border-bottom: 0; border-radius: 23px 23px 0 0;
+  background: linear-gradient(155deg, #173844 0%, #102731 40%, #0b1c25 100%);
+  color: #f1f5f5; box-shadow: 0 -16px 70px #0007;
+  font-family: inherit; touch-action: pan-y;
+}
+.ng-note-dialog[open] { animation: ng-note-rise .3s cubic-bezier(.2,.75,.2,1) both; }
+.ng-note-dialog::backdrop { background: rgba(3, 12, 18, .65); backdrop-filter: blur(5px); }
+.ng-note-inner { padding: 15px clamp(20px, 5vw, 32px) calc(24px + env(safe-area-inset-bottom, 0px)); }
+.ng-note-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.ng-note-lines { display: flex; align-items: center; gap: 5px; height: 16px; }
+.ng-note-lines i { display: block; width: 2px; height: 15px; background: #81d6ca; transform: rotate(15deg); }
+.ng-note-lines i + i { background: #edba96; }
+.ng-note-close {
+  display: grid; place-items: center; width: 44px; height: 44px;
+  border: 1px solid #b7d2d440; border-radius: 50%; background: #0e242c80;
+  color: #eff9f9; font-size: 26px; line-height: 1; cursor: pointer;
+}
+.ng-note-form h2, .ng-note-success h2 {
+  margin: 0; color: #f0f5f5; font-weight: 650; line-height: 1.05;
+  letter-spacing: -.045em; font-size: clamp(34px, 8vw, 48px);
+}
+.ng-note-subtitle { margin: 12px 0 20px; font-size: 14px; color: #e0e9eb; letter-spacing: .035em; line-height: 1.5; }
+.ng-note-context { color: #b1d3d8; font-size: 12px; margin: 0 0 9px; letter-spacing: .04em; overflow-wrap: anywhere; }
+.ng-note-form textarea {
+  display: block; width: 100%; min-height: 116px; resize: vertical; padding: 14px;
+  background: #071821aa; color: #eff6f6; border: 1px solid #6c8c96;
+  border-radius: 12px; font: inherit; font-size: 16px; line-height: 1.65;
+  outline: none; touch-action: pan-y;
+}
+.ng-note-form textarea:focus { border-color: #a0dcd8; box-shadow: 0 0 0 2px #a0dcd833; }
+.ng-note-form textarea::placeholder { color: #a2b6bf; }
+.ng-note-send-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; }
+.ng-note-hint { font-size: 11px; color: #afc6cd; line-height: 1.5; }
+.ng-note-send {
+  display: inline-flex; justify-content: center; align-items: center; gap: 13px; min-height: 46px;
+  padding: 12px 22px; border: 0; border-radius: 999px; background: #d3ebe8; color: #10262e;
+  font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; white-space: nowrap;
+}
+.ng-note-send:disabled { opacity: .48; cursor: default; }
+.ng-note-error { color: #ffcfbc; font-size: 12px; margin: 14px 0 0; line-height: 1.65; }
+.ng-note-success { text-align: center; padding: 12px 0 18px; }
+.ng-note-check { display: inline-grid; place-items: center; width: 42px; height: 42px; border: 1px solid #88cfca; color: #a9e4dd; border-radius: 50%; margin-bottom: 20px; }
+.ng-note-success p { color: #c4d6db; font-size: 14px; line-height: 1.6; margin: 16px 0 24px; }
+@keyframes ng-note-rise { from { transform: translateY(25px); opacity: .35; } to { transform: translateY(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ng-note-dialog[open] { animation: none; } .ng-note-trigger { transition: none; } }
+@media (hover: hover) { .ng-note-trigger:hover { background: #1d414e; border-color: #a0dcd8; } }
